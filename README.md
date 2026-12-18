@@ -1,1 +1,1 @@
-# Slides on DPF @ Reading Group PSLab
+# Slides on Literature Review Methods @ Reading Group PSLab
