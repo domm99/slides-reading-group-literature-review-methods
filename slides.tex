@@ -52,7 +52,17 @@ Pervasive Software Lab Reading Group\\[0.5cm]
 
 % Small source line at the bottom of a slide
 \newcommand{\src}[1]{\par\vfill{\scriptsize\textcolor{gray}{#1}\par}}
-\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+% Compact, numbered bibliography
+\setbeamertemplate{bibliography item}[text]
+\setbeamertemplate{bibliography entry title}{}
+\setbeamertemplate{bibliography entry location}{}
+\setbeamertemplate{bibliography entry note}{}
+\setbeamerfont{bibliography item}{size=\scriptsize}
+\setbeamerfont{bibliography entry author}{size=\scriptsize}
+\setbeamerfont{bibliography entry title}{size=\scriptsize,series=\bfseries}
+\setbeamerfont{bibliography entry location}{size=\scriptsize}
+\setbeamerfont{bibliography entry note}{size=\scriptsize}
+
 \newcommand{\key}[1]{\textbf{\alert{#1}}}
 
 \newcommand{\lbl}[1]{\textbf{\textcolor{gray!90!white}{#1}}}
@@ -121,8 +131,8 @@ Primario, secondario e terziario servono per la slide dopo.}
     & \textbf{Question it answers} & \textbf{Typical result} & \textbf{Guideline}\\
     \midrule
     \textbf{Survey} (narrative) & What is this field about? & Overview, taxonomy & No single one\\
-    \textbf{SLR} (systematic) & What does the evidence say about \emph{this} question? & Answers to precise questions & Kitchenham \& Charters\\
-    \textbf{Mapping study} & What has been studied, and where are the gaps? & A map of the area & Petersen et al.\\
+    \textbf{SLR} (systematic) & What does the evidence say about \emph{this} question? & Answers to precise questions & Kitchenham \& Charters~\cite{Kitchenham2007}\\
+    \textbf{Mapping study} & What has been studied, and where are the gaps? & A map of the area & Petersen et~al. \cite{Petersen2015}\\
     \textbf{Tertiary study} & What do the existing reviews say? & A review of reviews & Same as an SLR\\
     \bottomrule
   \end{tabular}
@@ -130,7 +140,6 @@ Primario, secondario e terziario servono per la slide dopo.}
   \vspace{0.4em}
   \normalsize
   These are \key{not exclusive boxes}: ``systematic'' is about \emph{how} you work, ``tertiary'' is about \emph{what} you include.
-  \src{Kitchenham \& Charters (2007) $\cdot$ Petersen et al. (2015) $\cdot$ ``Survey'' is also an umbrella term}
 \end{frame}
 \note{\textbf{[2:00]} Slide centrale del blocco.
 
@@ -150,7 +159,7 @@ L'esempio che useremo dopo è un terziario condotto con il metodo di una SLR: pe
     \end{column}
     \begin{column}{0.48\textwidth}
       \textbf{Grey}\\[0.3em]
-      Everything else, in many shades
+      Everything else, in many shades~\cite{Adams2017}
       \begin{itemize}
         \item preprints, theses, technical reports
         \item company white papers, news
@@ -161,8 +170,7 @@ L'esempio che useremo dopo è un terziario condotto con il metodo di una SLR: pe
   \vspace{1.2em}
 
   Grey is \key{not forbidden}: decide up front whether to include it, and say why.\\[0.3em]
-  A review that mixes both on purpose is a \textbf{multivocal} literature review.
-  \src{Shades of grey: Adams et al. (2017), \doi{10.1111/ijmr.12102} $\cdot$ Multivocal reviews: Garousi et al. (2019), \doi{10.1016/j.infsof.2018.09.006}}
+  A review that mixes both on purpose is a \textbf{multivocal} literature review~\cite{Garousi2019}.
 \end{frame}
 \note{\textbf{[1:15]} I preprint su arXiv sono letteratura grigia: in ML è un problema pratico, perché molte cose recenti stanno solo lì.
 
@@ -223,7 +231,7 @@ Se il tema è molto industriale, i blog tecnici possono essere una fonte importa
     \begin{column}{0.36\textwidth}
       \centering
       {\fontsize{40}{44}\selectfont\alert{\textbf{$\sim$3\%}}}\\[0.6em]
-      of the references in expert surveys were found by OpenAI Deep Research\\[0.4em]
+      of the references in expert surveys were found by OpenAI Deep Research~\cite{Li2025ReportBench}\\[0.4em]
       {\small (100 survey tasks, 2025)}
     \end{column}
     \begin{column}{0.58\textwidth}
@@ -241,7 +249,7 @@ Se il tema è molto industriale, i blog tecnici possono essere una fonte importa
       \end{itemize}
     \end{column}
   \end{columns}
-  \src{ReportBench (2025), \href{https://arxiv.org/abs/2508.15804}{arXiv:2508.15804}, Table 1: recall 0.033, precision 0.385, about 10 references per report. Newer tools may score differently.}
+  \src{Recall 0.033, precision 0.385, about 10 references per report. Newer tools may score differently.}
 \end{frame}
 \note{\textbf{[1:45]} Essere onesti sul dato: il recall è basso anche perché ogni report cita solo una decina di articoli, molti meno di una survey. È uno studio del 2025, gli strumenti cambiano in fretta.
 
@@ -266,7 +274,7 @@ Il testo prodotto sembra una survey, ma manca proprio la parte che la rende rice
 
   \vspace{0.2em}
   \raggedright
-  \textbf{Our example:} \emph{Machine Learning for Software Engineering: A Tertiary Study}
+  \textbf{Our example:} \emph{Machine Learning for Software Engineering: A Tertiary Study}~\cite{Kotti2023}
   \begin{itemize}
     \item ACM Computing Surveys, 2023
     \item \key{83 reviews}, covering 6,117 primary studies
@@ -344,6 +352,29 @@ Il testo prodotto sembra una survey, ma manca proprio la parte che la rende rice
   \end{itemize}
  \end{frame}
 
+\begin{frame}{Inclusion and exclusion criteria, in practice}
+  Yes/no questions, answered from \key{title, keywords, abstract}. Unsure? Full text.
+  \vspace{0.2em}
+
+  \footnotesize
+  \renewcommand{\arraystretch}{1.1}
+  \begin{tabular}{@{}L{6.1cm}cL{5.9cm}@{}}
+    \toprule
+    \textbf{Candidate from our example}~\cite{Kotti2023} & & \textbf{Which criterion decides?}\\
+    \midrule
+    ``A systematic literature review of software effort prediction using ML methods'' & \key{In} & Secondary study, documented method, ML applied to an SE activity\\
+    ``MALTESQUE 2019 workshop summary'' & \textbf{Out} & Not a secondary study: workshop report\\
+    ``A study plan: Open innovation based on internet data mining in SE'' & \textbf{Out} & Not a secondary study: only a plan\\
+    A paper on defect prediction, in Turkish & \textbf{Out} & Not written in English\\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{0.3em}
+  \normalsize
+  \textbf{Vague}: ``relevant papers about ML''\\
+  \textbf{Usable}: ``applies ML to an SE activity \key{and} says which technique''
+\end{frame}
+
 \begin{frame}{Filter, then follow the citations}
   \begin{columns}[c]
     \begin{column}{0.47\textwidth}
@@ -359,11 +390,11 @@ Il testo prodotto sembra una survey, ma manca proprio la parte che la rende rice
       \end{tikzpicture}
     \end{column}
     \begin{column}{0.5\textwidth}
-      \textbf{Inclusion / exclusion criteria}\\
-      {\small In: secondary studies with a documented method.\\ Out: not in English, full text not available.}
-      \vspace{0.5em}
+      \textbf{Filter}\\
+      {\small Apply the criteria, then check the quality of what is left.}
+      \vspace{0.8em}
 
-      \textbf{Snowballing}\\
+      \textbf{Snowballing}~\cite{Wohlin2014}\\
       {\small \emph{Backward}: papers in the reference lists.\\ \emph{Forward}: papers that cite the ones you have.}
     \end{column}
   \end{columns}
@@ -375,7 +406,7 @@ Il testo prodotto sembra una survey, ma manca proprio la parte che la rende rice
       \textbf{What the example did}
       \begin{enumerate}
         \item Two authors judge the \key{same 15} papers
-        \item Measure agreement: Cohen's $\kappa \geq 0.8$\\ {\small if lower, discuss and repeat}
+        \item Measure agreement: Cohen's $\kappa \geq 0.8$\\ {\small (next slide); if lower, discuss and repeat}
         \item Only then \key{split} the rest: 776 each
         \item Unclear cases: read the full text, then discuss
       \end{enumerate}
@@ -387,20 +418,76 @@ Il testo prodotto sembra una survey, ma manca proprio la parte che la rende rice
         \item a \key{third author} decides
         \item one \key{extracts}, the other \key{checks}
       \end{itemize}
-      \vspace{0.6em}
-      \textbf{Why $\kappa$ and not just \%?}\\
-      {\small It corrects for chance: if most papers are out, two people who mostly say ``no'' agree a lot anyway.}
     \end{column}
   \end{columns}
   \vspace{0.8em}
   Conflicts are \key{useful}: they often mean a criterion is ambiguous.
 \end{frame}
 
+\begin{frame}{Cohen's $\kappa$: agreement, minus luck}
+  If most papers are out, two people who mostly say ``no'' agree a lot \key{by chance}.
+  \vspace{0.6em}
+
+  \begin{columns}[c]
+    \begin{column}{0.36\textwidth}
+      \centering\small
+      Two people, the same 15 papers~\cite{GonzalezPrieto2023}\\[0.5em]
+      \renewcommand{\arraystretch}{1.35}
+      \begin{tabular}{@{}lccc@{}}
+        \toprule
+        & \textbf{B: in} & \textbf{B: out} & \\
+        \midrule
+        \textbf{A: in} & \key{4} & 0 & 4\\
+        \textbf{A: out} & 5 & \key{6} & 11\\
+        \midrule
+        & 9 & 6 & 15\\
+        \bottomrule
+      \end{tabular}
+    \end{column}
+    \begin{column}{0.6\textwidth}
+      \small
+      \textbf{1. How often do they agree?}\\
+      $p_o = \frac{4+6}{15} = 0.67$\\[0.6em]
+      \textbf{2. How often would they agree by luck?}\\
+      $p_e = \underbrace{\tfrac{4}{15}\cdot\tfrac{9}{15}}_{\text{both ``in''}} + \underbrace{\tfrac{11}{15}\cdot\tfrac{6}{15}}_{\text{both ``out''}} = 0.45$\\[0.4em]
+      \textbf{3. How much of the rest did they earn?}\\
+      $\kappa = \dfrac{p_o - p_e}{1 - p_e} = \dfrac{0.67 - 0.45}{1 - 0.45} \approx \alert{\mathbf{0.39}}$
+    \end{column}
+  \end{columns}
+  \vspace{0.8em}
+  $\kappa = 1$: always agree. $\kappa = 0$: no better than luck. \key{67\% looks fine, 0.39 does not}: far from 0.8, so discuss the criteria and try again.
+\end{frame}
+
+\begin{frame}{Is $\kappa$ only for selecting papers?}
+  \key{No.} What matters is the \key{type of answer} you compare, not the step.
+  \vspace{0.4em}
+
+  \small
+  \renewcommand{\arraystretch}{1.05}
+  \begin{tabular}{@{}L{3.3cm}L{4.4cm}L{5.1cm}@{}}
+    \toprule
+    \textbf{Step} & \textbf{What you compare} & \textbf{Measure}~\cite{Hallgren2012,GonzalezPrieto2023}\\
+    \midrule
+    I/E criteria & in / out & Cohen's $\kappa$~\cite{Perez2020}\\
+    Quality assessment & ordered scores: 0, 0.5, 1 & weighted $\kappa$\\
+    \midrule
+    Data extraction & a category: the SE area & Cohen's $\kappa$\\
+    & a number: the sample size & intraclass correlation (ICC)\\
+    & free text: the limitations & none directly: code it first\\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{0.3em}
+  \normalsize
+  Three or more people? Fleiss' $\kappa$ or Krippendorff's $\alpha$.\\
+  In data extraction the number is \key{often skipped}: extract twice (or extract and check), then settle the differences. Cochrane reviews don't compute it routinely~\cite{CochraneCh5}.
+\end{frame}
+
 \begin{frame}{Assess quality, extract data}
   \begin{columns}[t]
     \begin{column}{0.48\textwidth}
       \textbf{Quality: can I trust this study?}\\[0.3em]
-      {\small Four questions, scored 1 / 0.5 / 0:}
+      {\small Four questions (DARE-4), scored 1 / 0.5 / 0:}
       \begin{itemize}\small
         \item are the selection criteria defined?
         \item is the search broad enough?
@@ -492,7 +579,7 @@ Il testo prodotto sembra una survey, ma manca proprio la parte che la rende rice
  \end{frame}
 
 \begin{frame}{SEGRESS: did I report everything?}
-  \textbf{S}oftware \textbf{E}ngineering \textbf{G}uidelines for \textbf{RE}porting \textbf{S}econdary \textbf{S}tudies
+  \textbf{S}oftware \textbf{E}ngineering \textbf{G}uidelines for \textbf{RE}porting \textbf{S}econdary \textbf{S}tudies~\cite{Kitchenham2023}
   \vspace{0.9em}
 
   \begin{columns}[t]
@@ -516,7 +603,6 @@ Il testo prodotto sembra una survey, ma manca proprio la parte che la rende rice
   \vspace{1.2em}
 
   It tells you \key{what to write}, not how to do the review: for that you need a method guideline.
-  \src{Kitchenham, Madeyski \& Budgen (2023), IEEE TSE 49(3), \doi{10.1109/TSE.2022.3174092}}
 \end{frame}
 \note{\textbf{[1:30]} Qui mostro io l'esempio dall'altro documento.
 
@@ -547,99 +633,19 @@ Consiglio: guardare la checklist all'inizio, così si raccolgono subito le infor
   \vspace{0.3em}
   \begin{block}{Read first}
     \small
-    \textbf{Quick guide for CS}: Carrera-Rivera et al. (2022), \doi{10.1016/j.mex.2022.101895}\\
-    \textbf{The reference method}: Kitchenham \& Charters (2007)\\
-    \textbf{Today's example}: Kotti et al. (2023), \doi{10.1145/3572905}
+    \textbf{Quick guide for CS}: Carrera-Rivera et al.~\cite{CarreraRivera2022}\\
+    \textbf{The reference method}: Kitchenham \& Charters~\cite{Kitchenham2007}\\
+    \textbf{Today's example}: Kotti et al.~\cite{Kotti2023}
   \end{block}
   \vspace{0.3em}
   \centering\key{A review is research with a method, and you can do one too.}
 \end{frame}
 \note{\textbf{[0:45]} Chiudere ripetendo il messaggio dell'inizio, poi domande.}
 
-% ---------------------------------------------------------------- BACKUP
-\appendix
-
-\begin{frame}[standout]
-  \Huge\textbf{Backup}
-\end{frame}
-
-\begin{frame}[fragile]{Same query, four syntaxes (1/2)}
-  \textbf{Scopus} {\small (advanced search)}
-\begin{semiverbatim}\footnotesize
-TITLE-ABS-KEY("software engineering") AND TITLE-ABS-KEY("machine learning")
-AND TITLE-ABS-KEY("systematic review" OR "mapping study")
-AND PUBYEAR > 2014 AND PUBYEAR < 2021
-\end{semiverbatim}
-  \vspace{0.6em}
-  \textbf{Web of Science} {\small (advanced search; TS = title, abstract, keywords)}
-\begin{semiverbatim}\footnotesize
-TS=("software engineering") AND TS=("machine learning")
-AND TS=("systematic review" OR "mapping study")
-AND PY=(2015-2020)
-\end{semiverbatim}
-  \src{Shortened example. Syntax changes over time: test it and check each library's help page.}
-\end{frame}
-
-\begin{frame}[fragile]{Same query, four syntaxes (2/2)}
-  \textbf{IEEE Xplore} {\small (command search; repeat the field for each term, set the years with the filter)}
-\begin{semiverbatim}\footnotesize
-"Abstract":"software engineering" AND "Abstract":"machine learning"
-AND ("Abstract":"systematic review" OR "Abstract":"mapping study")
-\end{semiverbatim}
-  \vspace{0.6em}
-  \textbf{ACM Digital Library} {\small (advanced search; set the years with the filter)}
-\begin{semiverbatim}\footnotesize
-Abstract:"software engineering" AND Abstract:"machine learning"
-AND (Abstract:"systematic review" OR Abstract:"mapping study")
-\end{semiverbatim}
-  \src{Shortened example, abstract only. \href{https://ieeexplore.ieee.org/Xplorehelp/searching-ieee-xplore/command-search}{IEEE help}: operators in capitals, up to 25 terms per clause}
-\end{frame}
-
-\begin{frame}{Cohen's $\kappa$: 90\% agreement can hide a problem}
-  \begin{columns}[c]
-    \begin{column}{0.45\textwidth}
-      \centering
-      \renewcommand{\arraystretch}{1.4}
-      \begin{tabular}{@{}lccc@{}}
-        \toprule
-        & \textbf{B: in} & \textbf{B: out} & \\
-        \midrule
-        \textbf{A: in} & 10 & 5 & 15\\
-        \textbf{A: out} & 5 & 80 & 85\\
-        \midrule
-        & 15 & 85 & 100\\
-        \bottomrule
-      \end{tabular}
-    \end{column}
-    \begin{column}{0.5\textwidth}
-      Observed: $p_o = 0.10 + 0.80 = 0.90$\\[0.5em]
-      By chance: $p_e = 0.15^2 + 0.85^2 = 0.745$
-      \[\kappa = \frac{p_o - p_e}{1 - p_e} = \frac{0.155}{0.255} \approx \alert{0.61}\]
-    \end{column}
-  \end{columns}
-  \vspace{0.8em}
-  Below the 0.8 asked for in our example: discuss the criteria and try again.
-  \src{Invented numbers, for illustration only}
-\end{frame}
-
-\begin{frame}{Which guideline for which review?}
-  \footnotesize
-  \renewcommand{\arraystretch}{1.05}
-  \begin{tabular}{@{}L{3.6cm}L{9.4cm}@{}}
-    \toprule
-    \textbf{To do the review} & \\
-    SLR & Kitchenham \& Charters (2007); Carrera-Rivera et al. (2022), \doi{10.1016/j.mex.2022.101895}\\
-    Mapping study & Petersen et al. (2015), Information and Software Technology 64\\
-    Multivocal review & Garousi et al. (2019), \doi{10.1016/j.infsof.2018.09.006}\\
-    Rapid review & Cartaxo et al. (2020), in \emph{Contemporary Empirical Methods in SE}, Springer\\
-    Snowballing & Wohlin (2014), EASE; Wohlin et al. (2022), \doi{10.1016/j.infsof.2022.106908}\\
-    \midrule
-    \textbf{To report it} & \\
-    Software engineering & SEGRESS (2023), \doi{10.1109/TSE.2022.3174092}\\
-    Other fields & PRISMA 2020, \doi{10.1136/bmj.n71}, and its extensions\\
-    \bottomrule
-  \end{tabular}
-  \src{Full list: Roby's course, first lecture}
+% ---------------------------------------------------------------- REFERENCES
+\begin{frame}[allowframebreaks=1]{References}
+  \bibliographystyle{abbrv}
+  \bibliography{bibliography}
 \end{frame}
 
 \end{document}
