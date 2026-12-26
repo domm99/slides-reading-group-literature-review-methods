@@ -13,7 +13,7 @@
 \author{\textbf{\alert{Davide Domini}}}
 \institute{
 %University of Bologna, Cesena \\ 
-PSLab Reading Group\\[0.5cm] 
+Pervasive Software Lab Reading Group\\[0.5cm] 
 {
 \hfill\includegraphics[width=0.5\textwidth,right]{images/dep-logo.pdf}
 }
@@ -38,13 +38,30 @@ PSLab Reading Group\\[0.5cm]
 }
 
 
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\metroset{sectionpage=none,block=fill}
+\usepackage{array}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+% Speaker notes are hidden by default. Uncomment ONE line to see them:
+%\setbeameroption{show notes}       % one notes page after each slide
+%\setbeameroption{show only notes}  % notes only
+\setbeamerfont{note page}{size=\small}
+
+% Small source line at the bottom of a slide
+\newcommand{\src}[1]{\par\vfill{\scriptsize\textcolor{gray}{#1}\par}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\newcommand{\key}[1]{\textbf{\alert{#1}}}
+
 \newcommand{\lbl}[1]{\textbf{\textcolor{gray!90!white}{#1}}}
 \newcommand{\bo}[1]{\textbf{#1}}
 
 
 \begin{document}
 \maketitle
-
+\note{\textbf{[0:30]} Talk informale: l'obiettivo non è imparare tutto, ma sapere che questi lavori esistono, quando hanno senso e da dove si parte.}
 
 \begin{frame}[standout]
 	\Huge\textbf{Disclaimer}
@@ -53,11 +70,655 @@ PSLab Reading Group\\[0.5cm]
      PhD Course ``Literature reviews: methods and tools''
      and my experience with him for our paper ``Engineering Collective Adaptive Systems: A Systematic Mapping Study''
 \end{frame}
+\note{\textbf{[0:30]} Per i dettagli c'è il corso di Roby. Qui solo i puntatori.}
+
+% ---------------------------------------------------------------- 1. OPENING
+\section{Why}
+
+\begin{frame}{Motivation: why would you write a review?}
+  \begin{itemize}\setlength{\itemsep}{0.7em}
+    \item You have to read the literature \key{anyway}: to find a gap, you need to know what exists
+    \item You become the person who \key{knows the map} of a topic
+    \item If no recent review exists, that is a \key{publication opportunity}
+    \item Others get a starting point, and they often cite it
+  \end{itemize}
+  \vspace{1em}
+  \begin{block}{If you remember one thing}
+    A review is research with a method, and you can do one too.
+  \end{block}
+\end{frame}
+\note{\textbf{[1:30]} Partire da una domanda alla sala: chi ha già scritto una sezione related work? Allora avete già fatto parte del lavoro, ma senza un metodo esplicito.
+
+Raccontare la mia esperienza con Roby. Il messaggio nel riquadro è quello da ripetere alla fine.}
+
+% ---------------------------------------------------------------- 2. WHAT
+\section{What}
+
+\begin{frame}{What is a literature review?}
+  A study whose \key{data are other papers}.
+  \vspace{0.8em}
+
+  \centering
+  \begin{tikzpicture}[
+      box/.style={draw=mDarkTeal,thick,rounded corners=2pt,minimum width=3.8cm,minimum height=1.1cm,align=center},
+      >={Stealth}]
+    \node[box] (p) {\textbf{Primary}\\[-1pt]\small new evidence};
+    \node[box,right=1cm of p] (s) {\textbf{Secondary}\\[-1pt]\small reviews primary studies};
+    \node[box,right=1cm of s,draw=mLightBrown] (t) {\textbf{Tertiary}\\[-1pt]\small reviews secondary studies};
+    \draw[->,thick] (p) -- (s);
+    \draw[->,thick] (s) -- (t);
+    \node[below=0.25cm of p,align=center,font=\small] {an experiment,\\a new tool};
+    \node[below=0.25cm of s,align=center,font=\small] {a survey, an SLR,\\a mapping study};
+    \node[below=0.25cm of t,align=center,font=\small] {a review\\of reviews};
+  \end{tikzpicture}
+
+  \vspace{0.8em}
+  \raggedright
+  It can be a \textbf{section} of a paper (related work) or a \textbf{paper on its own}. Today: the second.
+\end{frame}
+\note{\textbf{[1:15]} Descrizione informale: invece di fare esperimenti, i nostri dati sono gli articoli degli altri.
+
+Primario, secondario e terziario servono per la slide dopo.}
+
+\begin{frame}{Four names you will hear}
+  \small
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabular}{@{}L{2.6cm}L{4.3cm}L{3.1cm}L{2.7cm}@{}}
+    \toprule
+    & \textbf{Question it answers} & \textbf{Typical result} & \textbf{Guideline}\\
+    \midrule
+    \textbf{Survey} (narrative) & What is this field about? & Overview, taxonomy & No single one\\
+    \textbf{SLR} (systematic) & What does the evidence say about \emph{this} question? & Answers to precise questions & Kitchenham \& Charters\\
+    \textbf{Mapping study} & What has been studied, and where are the gaps? & A map of the area & Petersen et al.\\
+    \textbf{Tertiary study} & What do the existing reviews say? & A review of reviews & Same as an SLR\\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{0.4em}
+  \normalsize
+  These are \key{not exclusive boxes}: ``systematic'' is about \emph{how} you work, ``tertiary'' is about \emph{what} you include.
+  \src{Kitchenham \& Charters (2007) $\cdot$ Petersen et al. (2015) $\cdot$ ``Survey'' is also an umbrella term}
+\end{frame}
+\note{\textbf{[2:00]} Slide centrale del blocco.
+
+Differenza pratica tra SLR e mapping: la SLR scende in profondità su domande strette, il mapping resta largo e classifica.
+
+L'esempio che useremo dopo è un terziario condotto con il metodo di una SLR: per questo le etichette non si escludono.}
+
+\begin{frame}{Which literature? White and grey}
+  \begin{columns}[t]
+    \begin{column}{0.48\textwidth}
+      \textbf{White}\\[0.3em]
+      Formally reviewed, published through controlled channels
+      \begin{itemize}
+        \item journal articles
+        \item conference proceedings
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{Grey}\\[0.3em]
+      Everything else, in many shades
+      \begin{itemize}
+        \item preprints, theses, technical reports
+        \item company white papers, news
+        \item blogs, posts, emails
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \vspace{1.2em}
+
+  Grey is \key{not forbidden}: decide up front whether to include it, and say why.\\[0.3em]
+  A review that mixes both on purpose is a \textbf{multivocal} literature review.
+  \src{Shades of grey: Adams et al. (2017), \doi{10.1111/ijmr.12102} $\cdot$ Multivocal reviews: Garousi et al. (2019), \doi{10.1016/j.infsof.2018.09.006}}
+\end{frame}
+\note{\textbf{[1:15]} I preprint su arXiv sono letteratura grigia: in ML è un problema pratico, perché molte cose recenti stanno solo lì.
+
+Se il tema è molto industriale, i blog tecnici possono essere una fonte importante.}
+
+\begin{frame}{How far back, and for whom?}
+  \small
+  \renewcommand{\arraystretch}{1.5}
+  \begin{tabular}{@{}lL{4.3cm}lL{3.5cm}L{3cm}@{}}
+    \toprule
+    \multicolumn{2}{@{}l}{\textbf{Time span}} & \multicolumn{2}{l}{\textbf{Audience}} & \textbf{Example}\\
+    \midrule
+    {\large\alert{$t_0$}} & Here and now: a hot topic & {\large\alert{$a_{10}$}} & Specialists in the field & Related work section\\
+    {\large\alert{$t_{10}$}} & The last decade or so: a topic that needs a recap & {\large\alert{$a_{1000}$}} & Learners: PhD students, practitioners & Survey paper\\
+    {\large\alert{$t_\infty$}} & Back to the start: a mature topic to reframe & {\large\alert{$a_\infty$}} & Any educated person & Book\\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{0.8em}
+  \normalsize
+  Time span and audience are \key{two separate choices}. The examples are typical pairs.
+  \src{Adapted from A. Omicini, \emph{Systematic Literature Review: A Methodology for Scientific Surveys} (slides, 2022), via Roby's course}
+\end{frame}
+\note{\textbf{[1:30]} Leggere le righe: related work = t0-a10, survey = t10-a1000, libro = t infinito-a infinito.
+
+Domanda utile da farsi prima di iniziare: per chi lo sto scrivendo? Cambia quanto background serve e che cosa si può dare per scontato.}
+
+% ---------------------------------------------------------------- 3. WHY A METHOD
+\section{Why a method}
+
+\begin{frame}{Nobody can read everything}
+  \begin{columns}[c]
+    \begin{column}{0.55\textwidth}
+      \centering
+      \begin{tikzpicture}[y=0.000082cm,x=1.9cm]
+        \draw[gray] (0.4,0) -- (3.6,0);
+        \foreach \x/\v/\l/\c in {1/12100/{12,100}/mDarkTeal,2/29000/{$\sim$29,000}/mDarkTeal,3/50000/{50,000+}/mLightBrown}{
+          \fill[\c] (\x-0.32,0) rectangle (\x+0.32,\v);
+          \node[above,font=\bfseries] at (\x,\v) {\l};
+        }
+        \node[below] at (1,0) {AAAI-24};
+        \node[below] at (2,0) {AAAI-26};
+        \node[below] at (3,0) {AAAI-27};
+      \end{tikzpicture}
+
+      {\small Submissions to one conference}
+    \end{column}
+    \begin{column}{0.42\textwidth}
+      You \key{will} leave papers out.\\[1em]
+      A \textbf{protocol} makes that choice
+      \begin{itemize}
+        \item explicit
+        \item the same for every paper
+        \item repeatable by someone else
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \src{AAAI-24 and AAAI-27: \href{https://aaai.org/aaai-letter-to-the-ai-community/}{AAAI letter to the AI community}, Dec 15, 2026 $\cdot$ AAAI-26: AAAI message quoted in Roby's course (main technical track)}
+\end{frame}
+\note{\textbf{[2:00]} Il numero di AAAI-27 viene da una lettera ufficiale di AAAI del 15 dicembre 2026. AAAI-25 manca nel grafico: non ho un dato ufficiale confrontabile.
+
+Sono submission, non articoli pubblicati, ma danno l'idea della scala. Il punto non è leggere tutto, ma saper dire che cosa si è lasciato fuori e perché.}
+
+\begin{frame}{``Can't I just ask Deep Research?''}
+  \begin{columns}[c]
+    \begin{column}{0.36\textwidth}
+      \centering
+      {\fontsize{40}{44}\selectfont\alert{\textbf{$\sim$3\%}}}\\[0.6em]
+      of the references in expert surveys were found by OpenAI Deep Research\\[0.4em]
+      {\small (100 survey tasks, 2025)}
+    \end{column}
+    \begin{column}{0.58\textwidth}
+      \textbf{Good for}
+      \begin{itemize}
+        \item exploring a topic you don't know
+        \item finding first papers, keywords, synonyms
+      \end{itemize}
+      \vspace{0.5em}
+      \textbf{Not a replacement for the protocol}
+      \begin{itemize}
+        \item you can't say what was searched or left out
+        \item run it again and you may get another answer
+        \item citations may not support the claim
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \src{ReportBench (2025), \href{https://arxiv.org/abs/2508.15804}{arXiv:2508.15804}, Table 1: recall 0.033, precision 0.385, about 10 references per report. Newer tools may score differently.}
+\end{frame}
+\note{\textbf{[1:45]} Essere onesti sul dato: il recall è basso anche perché ogni report cita solo una decina di articoli, molti meno di una survey. È uno studio del 2025, gli strumenti cambiano in fretta.
+
+Il testo prodotto sembra una survey, ma manca proprio la parte che la rende ricerca: il metodo. Usarlo per partire va benissimo.}
+
+% ---------------------------------------------------------------- 4. THE PROCESS
+\section{How}
+
+\begin{frame}{The process, with a real example}
+  \centering
+  \begin{tikzpicture}[
+      ph/.style={fill=mDarkTeal,text=white,rounded corners=2pt,minimum width=4cm,minimum height=0.6cm,font=\bfseries},
+      st/.style={align=left,text width=3.8cm,font=\small},>={Stealth}]
+    \node[ph] (a) {1. Plan};
+    \node[ph,right=0.6cm of a] (b) {2. Conduct};
+    \node[ph,right=0.6cm of b] (c) {3. Report};
+    \draw[->,thick] (a)--(b); \draw[->,thick] (b)--(c);
+    \node[st,below=0.15cm of a] {goal and need\\research questions\\protocol};
+    \node[st,below=0.15cm of b] {search and select\\assess quality\\extract and synthesise};
+    \node[st,below=0.15cm of c] {threats to validity\\write-up\\share the data};
+  \end{tikzpicture}
+
+  \vspace{0.2em}
+  \raggedright
+  \textbf{Our example:} \emph{Machine Learning for Software Engineering: A Tertiary Study}
+  \begin{itemize}
+    \item ACM Computing Surveys, 2023
+    \item \key{83 reviews}, covering 6,117 primary studies
+    \item protocol and data are \href{https://doi.org/10.5281/zenodo.7082429}{public}
+  \end{itemize}
+  \src{Phases: Kitchenham \& Charters (2007) $\cdot$ Example: Kotti, Galanopoulou \& Spinellis (2023), \doi{10.1145/3572905}}
+\end{frame}
+\note{\textbf{[1:15]} Tre fasi. Quella che si tende a saltare è la prima: il protocollo si scrive prima di cercare.
+
+Da qui in poi tutte le slide usano questo articolo. È un terziario: dove di solito si parla di studi primari, qui si parla di review.}
+
+\begin{frame}{Goal, research questions, PICOC}
+  \begin{columns}[t]
+    \begin{column}{0.41\textwidth}
+      \textbf{The paper's questions}
+      \begin{enumerate}
+        \item What software engineering (SE) tasks have been tackled with ML?
+        \item What SE areas could be better covered by ML?
+        \item What ML techniques have been used?
+      \end{enumerate}
+      \vspace{0.5em}
+      {\small First check: does a recent review already answer them?}
+    \end{column}
+    \begin{column}{0.56\textwidth}
+      \small
+      {\normalsize\textbf{PICOC: from questions to keywords}}\\[0.4em]
+      \renewcommand{\arraystretch}{1.25}
+      \begin{tabular}{@{}lL{4.9cm}@{}}
+        \toprule
+        \key{P}opulation & software engineering activities\\
+        \key{I}ntervention & machine learning techniques\\
+        \key{C}omparison & none\\
+        \key{O}utcome & tasks covered, gaps, techniques\\
+        \key{C}ontext & published secondary studies\\
+        \bottomrule
+      \end{tabular}
+    \end{column}
+  \end{columns}
+  \src{Questions (shortened) from Kotti et al. (2023). \textbf{The PICOC is our reconstruction}: the paper does not use it.}
+\end{frame}
+\note{\textbf{[1:45]} Dire chiaramente che il PICOC l'abbiamo ricostruito noi: gli autori non lo usano.
+
+Non tutte le lettere vanno riempite: qui Comparison è vuota, perché non si confrontano due approcci.
+
+Le righe Population, Intervention e Context diventano i tre gruppi di parole chiave della query.}
+
+\begin{frame}{Where to search: digital libraries}
+  \small
+  \renewcommand{\arraystretch}{1.1}
+  \begin{tabular}{@{}L{3.6cm}L{4.6cm}L{4.7cm}@{}}
+    \toprule
+    & \textbf{What it covers} & \textbf{Keep in mind}\\
+    \midrule
+    \textbf{Scopus} & Many publishers, all fields & Some CS venues are missing\\
+    \textbf{Web of Science} & Many publishers, all fields & More selective on venues\\
+    \textbf{IEEE Xplore} & IEEE and partners & One publisher's view\\
+    \textbf{ACM Digital Library} & Mainly ACM & One publisher's view\\
+    \midrule
+    \textbf{Google Scholar} & Almost everything & Searches are hard to reproduce\\
+    \textbf{arXiv} & Preprints & Not peer reviewed\\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{0.6em}
+  \normalsize
+  \key{Combine} an index with publisher libraries. Our example: Scopus, IEEE, ACM.
+  \src{Coverage notes from Roby's course. Check which libraries recent reviews in your area use.}
+\end{frame}
+\note{\textbf{[1:15]} Una libreria digitale è un archivio in cui si può cercare con una query precisa ed esportare i risultati (BibTeX, CSV).
+
+Distinguere gli indici, come Scopus e WoS, dalle librerie degli editori, come IEEE e ACM.}
+
+\begin{frame}[fragile]{From PICOC to a query string}
+  \textbf{OR} between synonyms, \textbf{AND} between concepts. In Scopus:
+  \vspace{0.2em}
+\begin{semiverbatim}\footnotesize
+\textcolor{gray}{Population}    TITLE-ABS-KEY(\alert{"software engineering"} OR \alert{"software testing"}
+                            OR \alert{"software quality"})
+\textcolor{gray}{Intervention}  AND TITLE-ABS-KEY(\alert{"machine learning"} OR \alert{"deep learning"})
+\textcolor{gray}{Context}       AND TITLE-ABS-KEY(\alert{"systematic review"} OR \alert{"mapping study"}
+                            OR \alert{"literature review"})
+\textcolor{gray}{Time span}     AND PUBYEAR > 2014 AND PUBYEAR < 2021
+\end{semiverbatim}
+  \vspace{-0.4em}
+  \begin{itemize}
+    \item \key{Test it}: does it find the papers you already know?
+    \item Every library has its own syntax: translate, don't copy (see backup)
+    \item Save the query, the date and the number of results
+  \end{itemize}
+  \src{Simplified by us: the paper combined 13 SE, 27 ML and 35 review keywords. The grey labels are not part of the query.}
+\end{frame}
+\note{\textbf{[1:30]} Versione semplificata nostra. Gli autori hanno combinato tutte le triple possibili fra tre gruppi di parole chiave.
+
+L'intervallo 2015-2020 è quello della loro ricerca automatica (fino a giugno 2020): hanno scelto il 2015 guardando quando le pubblicazioni iniziano a crescere.
+
+Trucco pratico: tenere una lista di 5-10 articoli noti e controllare che la query li trovi.}
+
+\begin{frame}{Filter, then follow the citations}
+  \begin{columns}[c]
+    \begin{column}{0.47\textwidth}
+      \centering
+      \begin{tikzpicture}[f/.style={fill=mDarkTeal,text=white,minimum height=0.7cm,align=center,font=\small},>={Stealth}]
+        \node[f,minimum width=6.2cm] (a) {\textbf{1,897} found by the queries};
+        \node[f,minimum width=5.5cm,below=0.28cm of a] (b) {\textbf{1,566} without duplicates};
+        \node[f,minimum width=4.8cm,below=0.85cm of b] (c) {\textbf{140} selected in total};
+        \node[f,minimum width=4.6cm,below=0.28cm of c,fill=mLightBrown] (d) {\textbf{83} after quality check};
+        \draw[->,thick] (a)--(b);
+        \draw[->,thick] (b)-- node[right,font=\scriptsize,align=left]{criteria\\+ snowballing} (c);
+        \draw[->,thick] (c)--(d);
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \textbf{Inclusion / exclusion criteria}\\
+      {\small In: secondary studies with a documented method.\\ Out: not in English, full text not available.}
+      \vspace{0.5em}
+
+      \textbf{Snowballing}\\
+      {\small \emph{Backward}: papers in the reference lists.\\ \emph{Forward}: papers that cite the ones you have.}
+      \vspace{0.3em}
+
+      \begin{block}{Don't skip it}
+        Forward snowballing alone added \key{43} reviews that passed the quality check.
+      \end{block}
+    \end{column}
+  \end{columns}
+  \src{Numbers from Kotti et al. (2023), Sec. 3 $\cdot$ Snowballing guidelines: Wohlin (EASE 2014)}
+\end{frame}
+\note{\textbf{[1:45]} Prima si filtra su titolo, parole chiave e abstract. Il testo completo si apre nei casi dubbi.
+
+I 140 comprendono anche gli studi arrivati dallo snowballing, quindi non è un imbuto puro: 16 inclusi da backward e 84 da forward.
+
+43 è circa la metà degli 83 finali. In parte dipende dalle date: la query si fermava al 2020, il forward è stato fatto a giugno 2022.}
+
+\begin{frame}{When two people disagree}
+  \begin{columns}[t]
+    \begin{column}{0.5\textwidth}
+      \textbf{What the example did}
+      \begin{enumerate}
+        \item Two authors judge the \key{same 15} papers
+        \item Measure agreement: Cohen's $\kappa \geq 0.8$\\ {\small if lower, discuss and repeat}
+        \item Only then \key{split} the rest: 776 each
+        \item Unclear cases: read the full text, then discuss
+      \end{enumerate}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \textbf{Ways to settle a conflict}
+      \begin{itemize}
+        \item talk until you \key{agree}
+        \item a \key{third author} decides
+        \item one \key{extracts}, the other \key{checks}
+      \end{itemize}
+      \vspace{0.6em}
+      \textbf{Why $\kappa$ and not just \%?}\\
+      {\small It corrects for chance: if most papers are out, two people who mostly say ``no'' agree a lot anyway.}
+    \end{column}
+  \end{columns}
+  \vspace{0.8em}
+  Conflicts are \key{useful}: they often mean a criterion is ambiguous.
+  \src{Kotti et al. (2023), Sec. 3.4--3.6. A worked $\kappa$ example is in the backup.}
+\end{frame}
+\note{\textbf{[1:30]} Il pilota serve ad allineare le persone, non a produrre un numero per l'articolo.
+
+Nell'esempio è bastato un giro: 14 esclusi e 1 incluso da entrambi. Nell'estrazione per la prima domanda, i conflitti li risolveva l'ultimo autore.}
+
+\begin{frame}{Assess quality, extract data}
+  \begin{columns}[t]
+    \begin{column}{0.48\textwidth}
+      \textbf{Quality: can I trust this study?}\\[0.3em]
+      {\small Four questions, scored 1 / 0.5 / 0:}
+      \begin{itemize}\small
+        \item are the selection criteria defined?
+        \item is the search broad enough?
+        \item is study quality assessed?
+        \item are the included studies described?
+      \end{itemize}
+      {\small Below 2 out of 4: \key{57 of 140} excluded.}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{Extraction: a form, not free notes}\\[0.3em]
+      \small
+      \renewcommand{\arraystretch}{1.25}
+      \begin{tabular}{@{}L{3.9cm}l@{}}
+        \toprule
+        \textbf{Field} & \textbf{Used for}\\
+        \midrule
+        Year, venue, authors & overview\\
+        SE area and tasks & RQ1, RQ2\\
+        Implications for research & RQ2\\
+        ML techniques & RQ3\\
+        \bottomrule
+      \end{tabular}
+    \end{column}
+  \end{columns}
+  \vspace{0.9em}
+  Every field needs a purpose. \key{No question, no field.}
+  \src{Criteria: DARE-4, as used in Kotti et al. (2023), Sec. 3.5--3.6}
+\end{frame}
+\note{\textbf{[1:15]} Differenza da ricordare: i criteri di inclusione chiedono se lo studio c'entra, la qualità chiede se ci si può fidare.
+
+DARE-4 qui serve a valutare review, quindi va bene per un terziario. Per studi primari servono altre checklist.
+
+Provare la scheda di estrazione su pochi articoli prima di usarla su tutti.}
+
+\begin{frame}{Synthesis: this is your contribution}
+  A list of summaries is \key{not} a review. Say something no single paper says.
+  \vspace{0.6em}
+
+  \renewcommand{\arraystretch}{1.35}
+  \begin{tabular}{@{}L{3.4cm}L{9.4cm}@{}}
+    \toprule
+    \textbf{You can offer} & \textbf{In the example}\\
+    \midrule
+    A \textbf{map} & 83 reviews placed on the knowledge areas of SE\\
+    A \textbf{classification} & ML techniques organised along four axes\\
+    \textbf{Gaps} & Testing and quality are the most covered, human-centred areas much less\\
+    An \textbf{agenda} & Recommendations for researchers and practitioners\\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{0.8em}
+  How: tag the papers with \textbf{codes}, group codes into \textbf{themes}, look for patterns.
+  \src{Kotti et al. (2023) $\cdot$ Thematic synthesis: Cruzes \& Dyb\aa{} (2011), \doi{10.1109/ESEM.2011.36}}
+\end{frame}
+\note{\textbf{[1:30]} Il rischio: arrivare stanchi dopo la selezione e finire per riassumere un articolo per paragrafo.
+
+Domanda da farsi: chi legge la mia review che cosa sa in più rispetto a chi legge gli articoli uno per uno?}
+
+\begin{frame}{Threats to validity: what could be wrong?}
+  \renewcommand{\arraystretch}{1.4}
+  \begin{tabular}{@{}L{2.8cm}L{4.6cm}L{5cm}@{}}
+    \toprule
+    & \textbf{Risk} & \textbf{What the example did}\\
+    \midrule
+    \textbf{Study selection} & Relevant papers are missed & Three libraries, manual search, snowballing\\
+    \textbf{Data} & Information is missing or misread & One extracts, one checks\\
+    \textbf{Research} & Results depend on who judged & Several raters, established guidelines\\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{1em}
+  Think about threats \key{while planning}, not the night before submitting.
+  \src{Categories: Ampatzoglou et al. (2019), \doi{10.1016/j.infsof.2018.10.006}, as used in Kotti et al. (2023), Sec. 6}
+\end{frame}
+\note{\textbf{[1:15]} Nessuna review è perfetta. La sezione serve a dire che cosa può essere andato storto e che cosa si è fatto per limitarlo.
+
+Gli autori stessi ammettono che i giudizi manuali restano in parte soggettivi.}
+
+% ---------------------------------------------------------------- 5. TOOLS AND PUBLISHING
+\section{Tools and publishing}
+
+\begin{frame}{Tools: Parsifal}
+  \begin{columns}[t]
+    \begin{column}{0.52\textwidth}
+      \href{https://parsif.al}{\textbf{\alert{parsif.al}}}: an open-source web tool that walks you through an SLR, made for software engineering
+      \vspace{0.6em}
+      \begin{description}[Conduct]
+        \item[Plan] PICOC, questions, query, criteria, quality checklist, extraction form
+        \item[Conduct] import BibTeX, find duplicates, select, score, extract
+        \item[Report] export a summary document
+      \end{description}
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \textbf{Also worth a look}
+      \begin{itemize}
+        \item \textbf{Rayyan}: online screening
+        \item \textbf{ASReview}: machine learning speeds up screening
+        \item \textbf{Zotero}: manage references
+        \item \textbf{VOSviewer}: plot keyword and citation networks
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \vspace{0.8em}
+  The tool keeps you organised. \key{The decisions stay yours.}
+  \src{Details and screenshots of Parsifal and ASReview: Roby's course, second lecture}
+\end{frame}
+\note{\textbf{[1:00]} Se c'è tempo, aprire Parsifal dal vivo e mostrare solo la pagina di pianificazione. Provare l'accesso il giorno prima.
+
+Anche un foglio di calcolo condiviso va bene: gli autori dell'esempio lo hanno usato per una parte dell'estrazione.}
+
+\begin{frame}{SEGRESS: did I report everything?}
+  \textbf{S}oftware \textbf{E}ngineering \textbf{G}uidelines for \textbf{RE}porting \textbf{S}econdary \textbf{S}tudies
+  \vspace{0.9em}
+
+  \begin{columns}[t]
+    \begin{column}{0.48\textwidth}
+      \textbf{What it is}
+      \begin{itemize}
+        \item a \key{checklist} of what a review should report
+        \item it builds on PRISMA 2020, born in healthcare
+        \item it also covers mapping studies and qualitative reviews
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{What it is for}
+      \begin{itemize}
+        \item you don't forget anything
+        \item readers can judge and repeat your work
+        \item reviewers find what they look for
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \vspace{1.2em}
+
+  It tells you \key{what to write}, not how to do the review: for that you need a method guideline.
+  \src{Kitchenham, Madeyski \& Budgen (2023), IEEE TSE 49(3), \doi{10.1109/TSE.2022.3174092}}
+\end{frame}
+\note{\textbf{[1:30]} Qui mostro io l'esempio dall'altro documento.
+
+Attenzione ai nomi: SEGRESS chiama ``risk of bias'' la valutazione di qualità e ``limitations'' i threats to validity.
+
+Consiglio: guardare la checklist all'inizio, così si raccolgono subito le informazioni che serviranno.}
+
+\begin{frame}{Where can you publish it?}
+  \textbf{Not every venue takes reviews.} Read the author instructions \key{before} you start.
+  \begin{itemize}
+    \item Made for reviews: \textbf{ACM Computing Surveys}, \textbf{IEEE Communications Surveys \& Tutorials}, \textbf{Computer Science Review}, \textbf{Foundations and Trends}
+    \item Some expect authors who are already \textbf{recognised experts}
+    \item Page limits differ a lot, and they shape the scope
+  \end{itemize}
+  \vspace{0.2em}
+  \begin{alertblock}{Stricter practice on arXiv (computer science)}
+    Since October 2025, review articles must be \textbf{already accepted} by a journal or conference after peer review. Don't count on posting a preprint first.
+  \end{alertblock}
+  \src{Venues: Roby's course $\cdot$ \href{https://blog.arxiv.org/2025/10/31/attention-authors-updated-practice-for-review-articles-and-position-papers-in-arxiv-cs-category/}{arXiv blog, Oct 31, 2025}: peer review at workshops is generally not enough}
+\end{frame}
+\note{\textbf{[1:30]} La pratica di arXiv è cambiata: il consiglio di mettere subito il preprint per stabilire la priorità non vale più per le review in informatica.
+
+arXiv spiega che formalmente non è una regola nuova: questi articoli erano accettati a discrezione dei moderatori.
+
+L'esempio di oggi è uscito su ACM Computing Surveys.}
+
+% ---------------------------------------------------------------- 6. CLOSING
+\section{Start}
+
+\begin{frame}{Where do I start on Monday?}
+  \begin{enumerate}\setlength{\itemsep}{0.3em}
+    \item \textbf{Search for reviews} on your topic. None recent? Good sign.
+    \item \textbf{Write one page}: goal, questions, PICOC, criteria.
+    \item \textbf{Try one query} on Scopus and look at the first 50 results.
+    \item \textbf{Find a second person} to select papers with you.
+  \end{enumerate}
+  \vspace{0.3em}
+  \begin{block}{Read first}
+    \small
+    \textbf{Quick guide for CS}: Carrera-Rivera et al. (2022), \doi{10.1016/j.mex.2022.101895}\\
+    \textbf{The reference method}: Kitchenham \& Charters (2007)\\
+    \textbf{Today's example}: Kotti et al. (2023), \doi{10.1145/3572905}
+  \end{block}
+  \vspace{0.3em}
+  \centering\key{A review is research with a method, and you can do one too.}
+\end{frame}
+\note{\textbf{[0:45]} Chiudere ripetendo il messaggio dell'inizio, poi domande.}
+
+% ---------------------------------------------------------------- BACKUP
+\appendix
 
 \begin{frame}[standout]
-	\Huge\textbf{Motivation}
+  \Huge\textbf{Backup}
+\end{frame}
+
+\begin{frame}[fragile]{Same query, four syntaxes (1/2)}
+  \textbf{Scopus} {\small (advanced search)}
+\begin{semiverbatim}\footnotesize
+TITLE-ABS-KEY("software engineering") AND TITLE-ABS-KEY("machine learning")
+AND TITLE-ABS-KEY("systematic review" OR "mapping study")
+AND PUBYEAR > 2014 AND PUBYEAR < 2021
+\end{semiverbatim}
+  \vspace{0.6em}
+  \textbf{Web of Science} {\small (advanced search; TS = title, abstract, keywords)}
+\begin{semiverbatim}\footnotesize
+TS=("software engineering") AND TS=("machine learning")
+AND TS=("systematic review" OR "mapping study")
+AND PY=(2015-2020)
+\end{semiverbatim}
+  \src{Shortened example. Syntax changes over time: test it and check each library's help page.}
+\end{frame}
+
+\begin{frame}[fragile]{Same query, four syntaxes (2/2)}
+  \textbf{IEEE Xplore} {\small (command search; repeat the field for each term, set the years with the filter)}
+\begin{semiverbatim}\footnotesize
+"Abstract":"software engineering" AND "Abstract":"machine learning"
+AND ("Abstract":"systematic review" OR "Abstract":"mapping study")
+\end{semiverbatim}
+  \vspace{0.6em}
+  \textbf{ACM Digital Library} {\small (advanced search; set the years with the filter)}
+\begin{semiverbatim}\footnotesize
+Abstract:"software engineering" AND Abstract:"machine learning"
+AND (Abstract:"systematic review" OR Abstract:"mapping study")
+\end{semiverbatim}
+  \src{Shortened example, abstract only. \href{https://ieeexplore.ieee.org/Xplorehelp/searching-ieee-xplore/command-search}{IEEE help}: operators in capitals, up to 25 terms per clause}
+\end{frame}
+
+\begin{frame}{Cohen's $\kappa$: 90\% agreement can hide a problem}
+  \begin{columns}[c]
+    \begin{column}{0.45\textwidth}
+      \centering
+      \renewcommand{\arraystretch}{1.4}
+      \begin{tabular}{@{}lccc@{}}
+        \toprule
+        & \textbf{B: in} & \textbf{B: out} & \\
+        \midrule
+        \textbf{A: in} & 10 & 5 & 15\\
+        \textbf{A: out} & 5 & 80 & 85\\
+        \midrule
+        & 15 & 85 & 100\\
+        \bottomrule
+      \end{tabular}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      Observed: $p_o = 0.10 + 0.80 = 0.90$\\[0.5em]
+      By chance: $p_e = 0.15^2 + 0.85^2 = 0.745$
+      \[\kappa = \frac{p_o - p_e}{1 - p_e} = \frac{0.155}{0.255} \approx \alert{0.61}\]
+    \end{column}
+  \end{columns}
+  \vspace{0.8em}
+  Below the 0.8 asked for in our example: discuss the criteria and try again.
+  \src{Invented numbers, for illustration only}
+\end{frame}
+
+\begin{frame}{Which guideline for which review?}
+  \footnotesize
+  \renewcommand{\arraystretch}{1.05}
+  \begin{tabular}{@{}L{3.6cm}L{9.4cm}@{}}
+    \toprule
+    \textbf{To do the review} & \\
+    SLR & Kitchenham \& Charters (2007); Carrera-Rivera et al. (2022), \doi{10.1016/j.mex.2022.101895}\\
+    Mapping study & Petersen et al. (2015), Information and Software Technology 64\\
+    Multivocal review & Garousi et al. (2019), \doi{10.1016/j.infsof.2018.09.006}\\
+    Rapid review & Cartaxo et al. (2020), in \emph{Contemporary Empirical Methods in SE}, Springer\\
+    Snowballing & Wohlin (2014), EASE; Wohlin et al. (2022), \doi{10.1016/j.infsof.2022.106908}\\
+    \midrule
+    \textbf{To report it} & \\
+    Software engineering & SEGRESS (2023), \doi{10.1109/TSE.2022.3174092}\\
+    Other fields & PRISMA 2020, \doi{10.1136/bmj.n71}, and its extensions\\
+    \bottomrule
+  \end{tabular}
+  \src{Full list: Roby's course, first lecture}
 \end{frame}
 
 \end{document}
-
-
