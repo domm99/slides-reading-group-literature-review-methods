@@ -82,14 +82,7 @@ Pervasive Software Lab Reading Group\\[0.5cm]
     \item If no recent review exists, that is a \key{publication opportunity}
     \item Others get a starting point, and they often cite it
   \end{itemize}
-  \vspace{1em}
-  \begin{block}{If you remember one thing}
-    A review is research with a method, and you can do one too.
-  \end{block}
 \end{frame}
-\note{\textbf{[1:30]} Partire da una domanda alla sala: chi ha già scritto una sezione related work? Allora avete già fatto parte del lavoro, ma senza un metodo esplicito.
-
-Raccontare la mia esperienza con Roby. Il messaggio nel riquadro è quello da ripetere alla fine.}
 
 % ---------------------------------------------------------------- 2. WHAT
 \section{What}
@@ -191,11 +184,7 @@ Se il tema è molto industriale, i blog tecnici possono essere una fonte importa
   \vspace{0.8em}
   \normalsize
   Time span and audience are \key{two separate choices}. The examples are typical pairs.
-  \src{Adapted from A. Omicini, \emph{Systematic Literature Review: A Methodology for Scientific Surveys} (slides, 2022), via Roby's course}
 \end{frame}
-\note{\textbf{[1:30]} Leggere le righe: related work = t0-a10, survey = t10-a1000, libro = t infinito-a infinito.
-
-Domanda utile da farsi prima di iniziare: per chi lo sto scrivendo? Cambia quanto background serve e che cosa si può dare per scontato.}
 
 % ---------------------------------------------------------------- 3. WHY A METHOD
 \section{Why a method}
@@ -227,11 +216,7 @@ Domanda utile da farsi prima di iniziare: per chi lo sto scrivendo? Cambia quant
       \end{itemize}
     \end{column}
   \end{columns}
-  \src{AAAI-24 and AAAI-27: \href{https://aaai.org/aaai-letter-to-the-ai-community/}{AAAI letter to the AI community}, Dec 15, 2026 $\cdot$ AAAI-26: AAAI message quoted in Roby's course (main technical track)}
 \end{frame}
-\note{\textbf{[2:00]} Il numero di AAAI-27 viene da una lettera ufficiale di AAAI del 15 dicembre 2026. AAAI-25 manca nel grafico: non ho un dato ufficiale confrontabile.
-
-Sono submission, non articoli pubblicati, ma danno l'idea della scala. Il punto non è leggere tutto, ma saper dire che cosa si è lasciato fuori e perché.}
 
 \begin{frame}{``Can't I just ask Deep Research?''}
   \begin{columns}[c]
@@ -287,11 +272,7 @@ Il testo prodotto sembra una survey, ma manca proprio la parte che la rende rice
     \item \key{83 reviews}, covering 6,117 primary studies
     \item protocol and data are \href{https://doi.org/10.5281/zenodo.7082429}{public}
   \end{itemize}
-  \src{Phases: Kitchenham \& Charters (2007) $\cdot$ Example: Kotti, Galanopoulou \& Spinellis (2023), \doi{10.1145/3572905}}
-\end{frame}
-\note{\textbf{[1:15]} Tre fasi. Quella che si tende a saltare è la prima: il protocollo si scrive prima di cercare.
-
-Da qui in poi tutte le slide usano questo articolo. È un terziario: dove di solito si parla di studi primari, qui si parla di review.}
+ \end{frame}
 
 \begin{frame}{Goal, research questions, PICOC}
   \begin{columns}[t]
@@ -320,13 +301,7 @@ Da qui in poi tutte le slide usano questo articolo. È un terziario: dove di sol
       \end{tabular}
     \end{column}
   \end{columns}
-  \src{Questions (shortened) from Kotti et al. (2023). \textbf{The PICOC is our reconstruction}: the paper does not use it.}
 \end{frame}
-\note{\textbf{[1:45]} Dire chiaramente che il PICOC l'abbiamo ricostruito noi: gli autori non lo usano.
-
-Non tutte le lettere vanno riempite: qui Comparison è vuota, perché non si confrontano due approcci.
-
-Le righe Population, Intervention e Context diventano i tre gruppi di parole chiave della query.}
 
 \begin{frame}{Where to search: digital libraries}
   \small
@@ -348,11 +323,7 @@ Le righe Population, Intervention e Context diventano i tre gruppi di parole chi
   \vspace{0.6em}
   \normalsize
   \key{Combine} an index with publisher libraries. Our example: Scopus, IEEE, ACM.
-  \src{Coverage notes from Roby's course. Check which libraries recent reviews in your area use.}
 \end{frame}
-\note{\textbf{[1:15]} Una libreria digitale è un archivio in cui si può cercare con una query precisa ed esportare i risultati (BibTeX, CSV).
-
-Distinguere gli indici, come Scopus e WoS, dalle librerie degli editori, come IEEE e ACM.}
 
 \begin{frame}[fragile]{From PICOC to a query string}
   \textbf{OR} between synonyms, \textbf{AND} between concepts. In Scopus:
@@ -368,16 +339,10 @@ Distinguere gli indici, come Scopus e WoS, dalle librerie degli editori, come IE
   \vspace{-0.4em}
   \begin{itemize}
     \item \key{Test it}: does it find the papers you already know?
-    \item Every library has its own syntax: translate, don't copy (see backup)
+    \item Every library has its own syntax: translate, don't copy
     \item Save the query, the date and the number of results
   \end{itemize}
-  \src{Simplified by us: the paper combined 13 SE, 27 ML and 35 review keywords. The grey labels are not part of the query.}
-\end{frame}
-\note{\textbf{[1:30]} Versione semplificata nostra. Gli autori hanno combinato tutte le triple possibili fra tre gruppi di parole chiave.
-
-L'intervallo 2015-2020 è quello della loro ricerca automatica (fino a giugno 2020): hanno scelto il 2015 guardando quando le pubblicazioni iniziano a crescere.
-
-Trucco pratico: tenere una lista di 5-10 articoli noti e controllare che la query li trovi.}
+ \end{frame}
 
 \begin{frame}{Filter, then follow the citations}
   \begin{columns}[c]
@@ -400,20 +365,9 @@ Trucco pratico: tenere una lista di 5-10 articoli noti e controllare che la quer
 
       \textbf{Snowballing}\\
       {\small \emph{Backward}: papers in the reference lists.\\ \emph{Forward}: papers that cite the ones you have.}
-      \vspace{0.3em}
-
-      \begin{block}{Don't skip it}
-        Forward snowballing alone added \key{43} reviews that passed the quality check.
-      \end{block}
     \end{column}
   \end{columns}
-  \src{Numbers from Kotti et al. (2023), Sec. 3 $\cdot$ Snowballing guidelines: Wohlin (EASE 2014)}
 \end{frame}
-\note{\textbf{[1:45]} Prima si filtra su titolo, parole chiave e abstract. Il testo completo si apre nei casi dubbi.
-
-I 140 comprendono anche gli studi arrivati dallo snowballing, quindi non è un imbuto puro: 16 inclusi da backward e 84 da forward.
-
-43 è circa la metà degli 83 finali. In parte dipende dalle date: la query si fermava al 2020, il forward è stato fatto a giugno 2022.}
 
 \begin{frame}{When two people disagree}
   \begin{columns}[t]
@@ -440,11 +394,7 @@ I 140 comprendono anche gli studi arrivati dallo snowballing, quindi non è un i
   \end{columns}
   \vspace{0.8em}
   Conflicts are \key{useful}: they often mean a criterion is ambiguous.
-  \src{Kotti et al. (2023), Sec. 3.4--3.6. A worked $\kappa$ example is in the backup.}
 \end{frame}
-\note{\textbf{[1:30]} Il pilota serve ad allineare le persone, non a produrre un numero per l'articolo.
-
-Nell'esempio è bastato un giro: 14 esclusi e 1 incluso da entrambi. Nell'estrazione per la prima domanda, i conflitti li risolveva l'ultimo autore.}
 
 \begin{frame}{Assess quality, extract data}
   \begin{columns}[t]
@@ -477,13 +427,7 @@ Nell'esempio è bastato un giro: 14 esclusi e 1 incluso da entrambi. Nell'estraz
   \end{columns}
   \vspace{0.9em}
   Every field needs a purpose. \key{No question, no field.}
-  \src{Criteria: DARE-4, as used in Kotti et al. (2023), Sec. 3.5--3.6}
 \end{frame}
-\note{\textbf{[1:15]} Differenza da ricordare: i criteri di inclusione chiedono se lo studio c'entra, la qualità chiede se ci si può fidare.
-
-DARE-4 qui serve a valutare review, quindi va bene per un terziario. Per studi primari servono altre checklist.
-
-Provare la scheda di estrazione su pochi articoli prima di usarla su tutti.}
 
 \begin{frame}{Synthesis: this is your contribution}
   A list of summaries is \key{not} a review. Say something no single paper says.
@@ -501,13 +445,7 @@ Provare la scheda di estrazione su pochi articoli prima di usarla su tutti.}
     \bottomrule
   \end{tabular}
 
-  \vspace{0.8em}
-  How: tag the papers with \textbf{codes}, group codes into \textbf{themes}, look for patterns.
-  \src{Kotti et al. (2023) $\cdot$ Thematic synthesis: Cruzes \& Dyb\aa{} (2011), \doi{10.1109/ESEM.2011.36}}
 \end{frame}
-\note{\textbf{[1:30]} Il rischio: arrivare stanchi dopo la selezione e finire per riassumere un articolo per paragrafo.
-
-Domanda da farsi: chi legge la mia review che cosa sa in più rispetto a chi legge gli articoli uno per uno?}
 
 \begin{frame}{Threats to validity: what could be wrong?}
   \renewcommand{\arraystretch}{1.4}
@@ -523,11 +461,7 @@ Domanda da farsi: chi legge la mia review che cosa sa in più rispetto a chi leg
 
   \vspace{1em}
   Think about threats \key{while planning}, not the night before submitting.
-  \src{Categories: Ampatzoglou et al. (2019), \doi{10.1016/j.infsof.2018.10.006}, as used in Kotti et al. (2023), Sec. 6}
 \end{frame}
-\note{\textbf{[1:15]} Nessuna review è perfetta. La sezione serve a dire che cosa può essere andato storto e che cosa si è fatto per limitarlo.
-
-Gli autori stessi ammettono che i giudizi manuali restano in parte soggettivi.}
 
 % ---------------------------------------------------------------- 5. TOOLS AND PUBLISHING
 \section{Tools and publishing}
@@ -555,11 +489,7 @@ Gli autori stessi ammettono che i giudizi manuali restano in parte soggettivi.}
   \end{columns}
   \vspace{0.8em}
   The tool keeps you organised. \key{The decisions stay yours.}
-  \src{Details and screenshots of Parsifal and ASReview: Roby's course, second lecture}
-\end{frame}
-\note{\textbf{[1:00]} Se c'è tempo, aprire Parsifal dal vivo e mostrare solo la pagina di pianificazione. Provare l'accesso il giorno prima.
-
-Anche un foglio di calcolo condiviso va bene: gli autori dell'esempio lo hanno usato per una parte dell'estrazione.}
+ \end{frame}
 
 \begin{frame}{SEGRESS: did I report everything?}
   \textbf{S}oftware \textbf{E}ngineering \textbf{G}uidelines for \textbf{RE}porting \textbf{S}econdary \textbf{S}tudies
@@ -601,17 +531,8 @@ Consiglio: guardare la checklist all'inizio, così si raccolgono subito le infor
     \item Some expect authors who are already \textbf{recognised experts}
     \item Page limits differ a lot, and they shape the scope
   \end{itemize}
-  \vspace{0.2em}
-  \begin{alertblock}{Stricter practice on arXiv (computer science)}
-    Since October 2025, review articles must be \textbf{already accepted} by a journal or conference after peer review. Don't count on posting a preprint first.
-  \end{alertblock}
-  \src{Venues: Roby's course $\cdot$ \href{https://blog.arxiv.org/2025/10/31/attention-authors-updated-practice-for-review-articles-and-position-papers-in-arxiv-cs-category/}{arXiv blog, Oct 31, 2025}: peer review at workshops is generally not enough}
-\end{frame}
-\note{\textbf{[1:30]} La pratica di arXiv è cambiata: il consiglio di mettere subito il preprint per stabilire la priorità non vale più per le review in informatica.
+ \end{frame}
 
-arXiv spiega che formalmente non è una regola nuova: questi articoli erano accettati a discrezione dei moderatori.
-
-L'esempio di oggi è uscito su ACM Computing Surveys.}
 
 % ---------------------------------------------------------------- 6. CLOSING
 \section{Start}
